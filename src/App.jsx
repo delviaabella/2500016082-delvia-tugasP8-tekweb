@@ -16,8 +16,8 @@ function CuteGirlSticker() {
     >
       <img
         className="header-sticker-image"
-        src="/girl-blue-bows-sticker.png"
-        alt=""
+        src={`${import.meta.env.BASE_URL}girl-blue-bows-sticker.png`}
+        alt="Stiker Gadis Pita Biru"
       />
     </button>
   );
