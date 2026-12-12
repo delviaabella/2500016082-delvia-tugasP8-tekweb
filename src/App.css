@@ -1,0 +1,402 @@
+.app-wrapper {
+  min-height: 100vh;
+  padding: 40px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.todo-card {
+  width: 100%;
+  max-width: 540px;
+  background-color: #FFFFFF;
+  border: 3.5px solid #111827;
+  border-radius: 28px;
+  box-shadow: 10px 10px 0px #111827;
+  overflow: hidden;
+}
+
+/* Header Biru Tua + Font Bagian Atas */
+.todo-header {
+  background-color: #1E3A8A;
+  padding: 22px 28px;
+  border-bottom: 3.5px solid #111827;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  font-family: 'Fredoka', sans-serif;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.todo-badge {
+  display: inline-block;
+  background-color: #FFD60A;
+  color: #111827;
+  border: 2px solid #111827;
+  border-radius: 99px;
+  padding: 3px 13px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+  box-shadow: 2px 2px 0px #111827;
+}
+
+.todo-title {
+  margin: 0;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 2.15rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+  text-shadow: 3px 3px 0px #111827;
+  line-height: 1.05;
+}
+
+/* Stiker Karakter Lucu di Samping Tulisan To-Do List */
+.header-sticker {
+  width: clamp(72px, 14vw, 88px);
+  height: clamp(72px, 14vw, 88px);
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(3deg);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 180ms ease;
+}
+
+.header-sticker:focus-visible {
+  outline: 3px dashed #FFD60A;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .header-sticker:hover {
+    transform: translateY(-4px) rotate(0deg) scale(1.06);
+  }
+}
+
+.header-sticker:active {
+  transform: scale(0.96);
+}
+
+.header-sticker.is-popping {
+  animation: sticker-pop 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes sticker-pop {
+  0%, 100% {
+    transform: rotate(3deg) scale(1);
+  }
+  35% {
+    transform: translateY(-7px) rotate(-7deg) scale(1.16);
+  }
+  68% {
+    transform: translateY(1px) rotate(5deg) scale(0.98);
+  }
+}
+
+.header-sticker-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(3px 3px 0px #111827);
+}
+
+@media (max-width: 480px) {
+  .todo-header {
+    padding: 18px;
+    gap: 10px;
+  }
+
+  .todo-title {
+    font-size: clamp(1.35rem, 6vw, 1.9rem);
+  }
+
+  .header-sticker {
+    width: clamp(56px, 18vw, 78px);
+    height: clamp(56px, 18vw, 78px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-sticker {
+    transition: none;
+  }
+
+  .header-sticker.is-popping {
+    animation: none;
+  }
+}
+
+/* Seluruh Bagian Bawah Menggunakan Font Schoolbell */
+.todo-body {
+  padding: 24px 28px 30px;
+  font-family: 'Schoolbell', cursive, sans-serif;
+}
+
+/* Statistik: Total Tugas (Oranye) & Tugas Selesai (Hijau Tua) */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.stat-box {
+  border: 2.5px solid #111827;
+  border-radius: 16px;
+  padding: 11px 16px;
+  box-shadow: 4px 4px 0px #111827;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.stat-total {
+  background-color: #FF5E1A;
+  color: #FFFFFF;
+}
+
+.stat-done {
+  background-color: #15803D;
+  color: #FFFFFF;
+}
+
+.stat-number {
+  font-family: 'Schoolbell', cursive, sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  background-color: #111827;
+  color: #FFD60A;
+  padding: 2px 12px;
+  border-radius: 99px;
+}
+
+/* Form Input */
+.todo-form {
+  margin-bottom: 20px;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+  padding-right: 8px;
+}
+
+.todo-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  border: 2.5px solid #111827;
+  border-radius: 14px;
+  font-family: 'Schoolbell', cursive, sans-serif;
+  font-size: 1.05rem;
+  color: #111827;
+  background-color: #FFFDF5;
+  box-shadow: 4px 4px 0px #111827;
+  outline: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.todo-input:focus {
+  background-color: #FFF9DB;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #FF5E1A;
+}
+
+/* Tombol + Tambah (Hijau Tua) */
+.btn-add {
+  flex-shrink: 0;
+  padding: 12px 22px;
+  background-color: #15803D;
+  color: #FFFFFF;
+  border: 2.5px solid #111827;
+  border-radius: 14px;
+  font-family: 'Schoolbell', cursive, sans-serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  box-shadow: 4px 4px 0px #111827;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-add:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #111827;
+}
+
+.btn-add:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #111827;
+}
+
+.form-error {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  background-color: #FFE4E6;
+  color: #E11D48;
+  border: 2px solid #111827;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* Filter Buttons (Semua / Aktif / Selesai) */
+.filter-group {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.filter-btn {
+  flex: 1;
+  padding: 9px 12px;
+  border: 2.5px solid #111827;
+  border-radius: 99px;
+  background-color: #F3F4F6;
+  color: #111827;
+  font-family: 'Schoolbell', cursive, sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 3px 3px 0px #111827;
+  transition: all 0.15s ease;
+}
+
+/* Warna ditukar: "Semua" jadi Oranye, "Aktif" jadi Biru Tua, "Selesai" jadi Hijau Tua */
+.filter-btn.active-semua {
+  background-color: #FF5E1A;
+  color: #FFFFFF;
+}
+
+.filter-btn.active-aktif {
+  background-color: #1E3A8A;
+  color: #FFFFFF;
+}
+
+.filter-btn.active-selesai {
+  background-color: #15803D;
+  color: #FFFFFF;
+}
+
+/* List & Empty State */
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 32px 16px;
+  background-color: #FFF9DB;
+  border: 2.5px dashed #111827;
+  border-radius: 18px;
+  font-family: 'Schoolbell', cursive, sans-serif;
+  font-size: 1.25rem;
+  color: #111827;
+}
+
+/* Todo Item Colorful */
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border: 2.5px solid #111827;
+  border-radius: 16px;
+  box-shadow: 4px 4px 0px #111827;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.todo-item:hover {
+  transform: translate(-2px, -2px);
+}
+
+.todo-item.color-0 {
+  background-color: #FFEDD5;
+}
+
+.todo-item.color-1 {
+  background-color: #FEF3C7;
+}
+
+.todo-item.color-2 {
+  background-color: #DBEAFE;
+}
+
+.todo-item.color-3 {
+  background-color: #DCFCE7;
+}
+
+.todo-item.completed {
+  background-color: #E5E7EB;
+  opacity: 0.85;
+}
+
+.todo-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  cursor: pointer;
+}
+
+.todo-checkbox {
+  width: 20px;
+  height: 20px;
+  accent-color: #15803D;
+  cursor: pointer;
+}
+
+.todo-text {
+  font-family: 'Schoolbell', cursive, sans-serif;
+  font-size: 1.12rem;
+  color: #111827;
+  word-break: break-word;
+}
+
+.todo-text.done {
+  text-decoration: line-through;
+  color: #6B7280;
+}
+
+.btn-delete {
+  padding: 5px 14px;
+  background-color: #FF5E1A;
+  color: #FFFFFF;
+  border: 2px solid #111827;
+  border-radius: 99px;
+  font-family: 'Schoolbell', cursive, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  box-shadow: 2px 2px 0px #111827;
+  cursor: pointer;
+}
+
+.btn-delete:hover {
+  background-color: #1E3A8A;
+}
